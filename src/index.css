@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", "Noto Serif Devanagari", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-devanagari: "Noto Serif Devanagari", "Cormorant Garamond", serif;
+
+  --color-cream: #F8F4EC;
+  --color-linen: #EFE9DD;
+  --color-parchment: #FCFBF8;
+  --color-forest: #1C3126;
+  --color-forest-deep: #13221A;
+  --color-olive: #58634B;
+  --color-terracotta: #8F5137;
+  --color-brass: #A68652;
+  --color-charcoal: #22201C;
+  --color-muted: #5C564D;
+  --color-border-warm: #DDD4C4;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F8F4EC;
+    color: #22201C;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #8F5137;
+    outline-offset: 2px;
+  }
+}
+
+.font-devanagari {
+  font-family: var(--font-devanagari);
+}
+
+/* Subtle editorial motion */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-up-delay-1 {
+  animation: fadeUp 0.85s 0.14s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-up-delay-2 {
+  animation: fadeUp 0.85s 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-up-delay-3 {
+  animation: fadeUp 0.85s 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.35s ease both;
+}
+
+/* Fine horizontal editorial rule */
+.editorial-rule {
+  height: 1px;
+  background-color: #DDD4C4;
+}
+
+/* Masonry grid support */
+.gallery-masonry {
+  column-count: 1;
+  column-gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .gallery-masonry {
+    column-count: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .gallery-masonry {
+    column-count: 3;
+    column-gap: 2rem;
+  }
+}
+
+.gallery-masonry-item {
+  break-inside: avoid;
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .gallery-masonry-item {
+    margin-bottom: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-up,
+  .animate-fade-up-delay-1,
+  .animate-fade-up-delay-2,
+  .animate-fade-up-delay-3,
+  .animate-fade-in {
+    animation: none;
+  }
+}
