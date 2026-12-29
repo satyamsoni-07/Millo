@@ -1,0 +1,7 @@
+{
+  "tasks": {
+    "dev": "deno run -A node_modules/vite/bin/vite.js --port 5173 --host",
+    "build": "deno run -A node_modules/typescript/bin/tsc --noEmit && deno run -A node_modules/vite/bin/vite.js build",
+    "preview": "deno run -A node_modules/vite/bin/vite.js preview --port 4173 --host"
+  }
+}
